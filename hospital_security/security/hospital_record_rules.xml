@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_hr_employee_personal" model="ir.rule">
+            <name>Personal Employee Profile Access</name>
+            <model_id ref="hr.model_hr_employee"/>
+            <domain_force>[('user_id', '=', user.id)]</domain_force>
+            <groups eval="[
+                (4, ref('group_hospital_doctor')), 
+                (4, ref('group_hospital_receptionist')),
+                (4, ref('group_medical_inventory_officer')),
+                (4, ref('group_procurement_manager')),
+                (4, ref('group_maintenance_technician')),
+                (4, ref('group_hospital_accountant'))
+            ]"/>
+            <perm_read eval="True"/>
+            <perm_write eval="True"/>
+            <perm_create eval="False"/>
+            <perm_unlink eval="False"/>
+        </record>
+
+        <record id="rule_hr_employee_manager_all" model="ir.rule">
+            <name>Medical Operations Manager Full Employee Access</name>
+            <model_id ref="hr.model_hr_employee"/>
+            <domain_force>[(1, '=', 1)]</domain_force>
+            <groups eval="[(4, ref('group_medical_operations_manager'))]"/>
+            <perm_read eval="True"/>
+            <perm_write eval="True"/>
+            <perm_create eval="True"/>
+            <perm_unlink eval="True"/>
+        </record>
+    </data>
+</odoo>

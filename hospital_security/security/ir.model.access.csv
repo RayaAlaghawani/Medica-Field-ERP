@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hospital_receptionist,hospital.receptionist,model_hr_employee,group_hospital_receptionist,1,1,1,0
+access_hospital_doctor,hospital.doctor,model_hr_employee,group_hospital_doctor,1,1,1,0
+access_hospital_manager,hospital.manager,model_hr_employee,group_hospital_manager,1,1,1,1

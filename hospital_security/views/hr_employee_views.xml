@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_smart_hospital_inherit" model="ir.ui.view">
+        <name>hr.employee.form.smart.hospital.inherit</name>
+        <model>hr.employee</model>
+        <inherit_id ref="hr.view_employee_form"/>
+        <arch type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="hospital_role" string="Hospital Security Role"/>
+            </xpath>
+        </arch>
+    </record>
+</odoo>
+</xml>

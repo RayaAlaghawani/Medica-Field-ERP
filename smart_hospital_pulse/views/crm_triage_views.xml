@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="crm_lead_view_form_pulse_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.form.pulse.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='tag_ids']" position="after">
+                    <field name="patient_heart_rate"/>
+                    <field name="is_critical_iot_alert" widget="boolean_toggle" readonly="1"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_applicant_view_form_doctor_inherit" model="ir.ui.view">
+            <field name="name">hr.applicant.form.doctor.inherit</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='email_from']" position="after">
+                    <group string="Medical License Details">
+                        <field name="doctor_license_number"/>
+                        <field name="license_expiration_date"/>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
